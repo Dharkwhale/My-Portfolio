@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 const COVER_MS = 2000
 const SHOT_MS = 3600
 
-export function ProjectPanel({ project, flip }) {
+export function ProjectPanel({ project, flip, onVisible, index }) {
   const ref = useRef(null)
   const [inView, setInView] = useState(false)
   const [phase, setPhase] = useState('cover') // cover | shots
@@ -13,17 +13,23 @@ export function ProjectPanel({ project, flip }) {
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
   const hasShots = project.shots.length > 0
+  const touch = useRef(null)
+  const suppressClick = useRef(false)
+  const [dragX, setDragX] = useState(0)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return undefined
     const io = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
+      ([entry]) => {
+        setInView(entry.isIntersecting)
+        if (entry.isIntersecting) onVisible?.(index)
+      },
       { threshold: 0.3 },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [onVisible, index])
 
   // Leaving view fully resets the sequence; returning restarts from the cover.
   useEffect(() => {
@@ -84,7 +90,37 @@ export function ProjectPanel({ project, flip }) {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        onClick={() => hasShots && setPaused((p) => !p)}
+        onClick={() => {
+          if (suppressClick.current) { suppressClick.current = false; return }
+          if (hasShots) setPaused((p) => !p)
+        }}
+        onTouchStart={(e) => {
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, horizontal: false }
+        }}
+        onTouchMove={(e) => {
+          if (!touch.current || !hasShots) return
+          const dx = e.touches[0].clientX - touch.current.x
+          const dy = e.touches[0].clientY - touch.current.y
+          if (!touch.current.horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            touch.current.horizontal = true
+          }
+          if (touch.current.horizontal) setDragX(Math.max(-90, Math.min(90, dx)))
+        }}
+        onTouchEnd={(e) => {
+          if (!touch.current) return
+          const dx = e.changedTouches[0].clientX - touch.current.x
+          const wasHorizontal = touch.current.horizontal
+          touch.current = null
+          setDragX(0)
+          if (!wasHorizontal || !hasShots) return
+          suppressClick.current = true
+          if (Math.abs(dx) > 44) {
+            setPhase('shots')
+            setPaused(true)
+            setShot((s) => (s + (dx < 0 ? 1 : project.shots.length - 1)) % project.shots.length)
+          }
+        }}
+        onTouchCancel={() => { touch.current = null; setDragX(0) }}
       >
         <div className={`project-cover${showShots ? ' is-hidden' : ''}`} aria-hidden={showShots}>
           <p className="cover-index">{project.index}</p>
@@ -102,6 +138,8 @@ export function ProjectPanel({ project, flip }) {
                 alt={i === shot ? s.alt : ''}
                 loading="lazy"
                 className={i === shot ? 'is-active' : ''}
+                style={i === shot && dragX ? { transform: `translateX(${dragX}px) scale(1.02)`, transition: 'none' } : undefined}
+                draggable={false}
               />
             ))}
           </div>

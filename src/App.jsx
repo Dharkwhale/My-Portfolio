@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ModeToggle } from './components/ModeToggle'
 import { ProjectPanel } from './components/ProjectPanel'
 import { Cursor } from './components/Cursor'
@@ -107,8 +107,18 @@ const QR_PATTERN = [
 
 function Ticket() {
   const [checked, setChecked] = useState(false)
+  const touchX = useRef(null)
   return (
-    <div className={`ticket${checked ? ' is-checked' : ''}`}>
+    <div
+      className={`ticket${checked ? ' is-checked' : ''}`}
+      onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return
+        const dx = e.changedTouches[0].clientX - touchX.current
+        touchX.current = null
+        if (Math.abs(dx) > 56) setChecked(true)
+      }}
+    >
       <div className="ticket-head">
         <div>
           <p className="mono-label" style={{ margin: 0 }}>Admit one</p>
@@ -142,7 +152,7 @@ function Ticket() {
       </div>
       <span className="stamp" aria-hidden="true">Checked-in</span>
       <span aria-live="polite" className="mono-label" style={{ display: 'block', marginTop: '1rem' }}>
-        {checked ? 'Boarding now: full-time, contract and Web3.' : 'Tap check in to reveal the code.'}
+        {checked ? 'Boarding now: full-time, contract and Web3.' : 'Tap check in, or swipe the ticket, to reveal the code.'}
       </span>
     </div>
   )
@@ -221,6 +231,9 @@ export default function App() {
   })
   const [active, setActive] = useState('')
   const [copied, setCopied] = useState(false)
+  const [activeProject, setActiveProject] = useState(0)
+  const marqueeRef = useRef(null)
+  const markProject = useCallback((i) => setActiveProject(i), [])
   const lagosTime = useLagosTime()
 
   const setMode = (next) => {
@@ -259,6 +272,42 @@ export default function App() {
     }
   }, [])
 
+  // Mobile marquee: drift + scroll-velocity reaction (desktop keeps CSS loop)
+  useEffect(() => {
+    const track = marqueeRef.current
+    if (!track) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let raf = 0
+    let pos = 0
+    let vel = 0
+    let lastY = window.scrollY
+    const onScroll = () => {
+      vel += (window.scrollY - lastY) * 0.55
+      lastY = window.scrollY
+    }
+    const loop = () => {
+      if (window.innerWidth <= 860) {
+        pos -= 0.45 + vel
+        vel *= 0.92
+        const half = track.scrollWidth / 2
+        if (half > 0) {
+          if (pos <= -half) pos += half
+          if (pos > 0) pos -= half
+        }
+        track.style.transform = `translateX(${pos}px)`
+      } else {
+        track.style.transform = ''
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -291,7 +340,7 @@ export default function App() {
       <Cursor />
       <header className="nav">
         <a className="nav-brand" href="#top" aria-label="Salman Babatunde Sanusi, back to top">
-          Salman
+          Salman<span className="brand-dot" aria-hidden="true">.</span>
         </a>
         <nav className="nav-links" aria-label="Sections">
           {SECTIONS.map(({ id, label }) => (
@@ -381,7 +430,7 @@ export default function App() {
         </section>
 
         <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
+          <div className="marquee-track" ref={marqueeRef}>
             {[0, 1].map((copy) => (
               <span key={copy} style={{ display: 'contents' }}>
                 <span>React</span><span className="serif-i">Next.js</span>
@@ -399,9 +448,18 @@ export default function App() {
             <h2 className="section-title">Selected <span className="serif-i">work</span></h2>
             <span className="mono-label">2025 – 2026</span>
           </div>
+          <div className="work-progress" aria-hidden="true">
+            <span className="work-progress-index">{projects[activeProject].index} / 06</span>
+            <span className="work-progress-title">{projects[activeProject].title}</span>
+            <span className="work-progress-dots">
+              {projects.map((p, i) => (
+                <i key={p.id} className={i === activeProject ? 'is-active' : ''} />
+              ))}
+            </span>
+          </div>
           {projects.map((project, i) => (
-            <Reveal key={project.id}>
-              <ProjectPanel project={project} flip={i % 2 === 1} />
+            <Reveal key={project.id} delay={(i % 3) * 80}>
+              <ProjectPanel project={project} flip={i % 2 === 1} onVisible={markProject} index={i} />
             </Reveal>
           ))}
         </section>
@@ -536,6 +594,9 @@ export default function App() {
       </main>
 
       <footer className="footer">
+        <p className="footer-wordmark" aria-hidden="true">
+          Salman<span className="brand-dot">.</span>
+        </p>
         <p className="footer-name">
           Salman <span className="serif-i">Babatunde</span> Sanusi
         </p>
@@ -557,6 +618,9 @@ export default function App() {
           </button>
         </div>
       </footer>
+      <div className={`copy-toast${copied ? ' is-visible' : ''}`} role="status" aria-live="polite">
+        Email copied · {EMAIL}
+      </div>
     </>
   )
 }
