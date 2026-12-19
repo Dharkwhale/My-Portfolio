@@ -38,8 +38,12 @@ export const projects = [
     summary:
       'Multi-tenant delivery platform. Led frontend development and API integration across Customer, Vendor and Rider interfaces, with Google Maps, TanStack Query and Axios.',
     stack: ['React', 'Google Maps', 'TanStack Query', 'Axios'],
-    shots: [],
-    note: 'Screenshots to follow',
+    href: 'https://asap-you.vercel.app/',
+    shots: [
+      { src: '/work/asapyou-1.webp', caption: 'Skip the queue, shop in seconds', alt: 'ASAPYOU homepage hero' },
+      { src: '/work/asapyou-2.webp', caption: 'From aisle to arrival', alt: 'ASAPYOU how it works section' },
+      { src: '/work/asapyou-3.webp', caption: 'Partner stores, one tap away', alt: 'ASAPYOU partner stores section' },
+    ],
   },
   {
     id: 'soundscape',
@@ -50,8 +54,11 @@ export const projects = [
       'Immersive sound-experience platform built with The Incubator Collective. Owns three sections, implements Figma designs with high visual fidelity, improves performance and writes automated tests.',
     stack: ['Next.js', 'Tailwind CSS', 'Base UI', 'Storybook', 'Framer Motion'],
     href: 'https://soundscape.wearetheincubator.com',
-    shots: [],
-    note: 'Screenshots to follow',
+    shots: [
+      { src: '/work/soundscape-1.webp', caption: 'An exhibition for music', alt: 'Soundscape homepage hero' },
+      { src: '/work/soundscape-2.webp', caption: 'A curated listening installation', alt: 'Soundscape about section with listening session photos' },
+      { src: '/work/soundscape-3.webp', caption: 'Limited edition, touring cities', alt: 'Soundscape limited edition touring section' },
+    ],
   },
   {
     id: 'shoplamie',
