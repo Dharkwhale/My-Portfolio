@@ -133,7 +133,7 @@ function Ticket() {
           <p className="mono-label">Passenger</p>
           <p style={{ fontWeight: 700, margin: '0.2rem 0 1rem' }}>Salman Babatunde Sanusi</p>
           <p className="mono-label">Route</p>
-          <p style={{ fontWeight: 700, margin: '0.2rem 0 1.2rem' }}>Lagos → Remote · GMT+1</p>
+          <p style={{ fontWeight: 700, margin: '0.2rem 0 1.2rem' }}>Open to remote · GMT+1</p>
           <button
             type="button"
             className="btn btn-solid"
@@ -171,7 +171,7 @@ function ContactForm() {
       <div>
         <p style={{ color: 'var(--muted)', lineHeight: 1.65 }}>
           The fastest route is email. Tell me about the role or the product,
-          and I will reply from Lagos, GMT+1.
+          and I usually reply within a day.
         </p>
         <Magnetic>
           <a className="btn btn-solid" href={`mailto:${EMAIL}?subject=Frontend%20opportunity`} data-cursor="Email me">
@@ -582,7 +582,6 @@ export default function App() {
                 >
                   LinkedIn ↗
                 </a>
-                <span style={{ color: 'var(--muted)' }}>Nigeria · Remote · GMT+1</span>
               </div>
             </Reveal>
             <Reveal delay={120}>
@@ -607,7 +606,7 @@ export default function App() {
         </div>
         <div className="footer-row">
           <span className="mono-label">
-            Designed and built in Lagos · {new Date().getFullYear()}
+            Designed and built by Salman Sanusi · © 2026
           </span>
           <div className="footer-links">
             <a href={`mailto:${EMAIL}`} data-cursor="Email me">Email</a>
