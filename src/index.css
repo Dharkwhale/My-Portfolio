@@ -313,9 +313,10 @@ body {
   min-height: 42px;
 }
 
-.mode-stop.is-active {
-  color: var(--deep-ink);
-}
+.mode-toggle[data-mode="light"] .mode-stop { color: #4a2430; }
+.mode-toggle[data-mode="light"] .mode-stop.is-active { color: #5a1622; }
+.mode-toggle[data-mode="sunset"] .mode-stop { color: #4a1424; }
+.mode-toggle[data-mode="sunset"] .mode-stop:last-child { color: #fbe7d2; }
 
 .mode-stop.is-active .mode-stop-icon {
   opacity: 0;
@@ -331,11 +332,11 @@ body {
 }
 
 .mode-toggle[data-mode="dark"] .mode-stop.is-active {
-  color: #26262e;
+  color: #f4efea;
 }
 
 .mode-toggle[data-mode="dark"] .mode-stop:not(.is-active) {
-  color: #c3b2b6;
+  color: #d8c8cc;
 }
 
 .mode-stop.is-hinting .mode-stop-icon {
@@ -429,9 +430,16 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.92rem;
+  color: var(--ink);
 }
+.hero-top .mono-label {
+  color: var(--ink);
+  font-weight: 700;
+  opacity: 0.82;
+}
+[data-mode="dark"] .hero-top .mono-label { opacity: 0.9; }
 
 .availability-dot {
   width: 9px;
@@ -482,25 +490,13 @@ body {
   to { transform: translateY(0); }
 }
 
-.hero-signature {
-  font-family: var(--font-script);
-  font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--accent);
-  animation: sig-in 1.2s var(--ease-out) 0.5s both;
-}
-
-@keyframes sig-in {
-  from { opacity: 0; transform: translateY(10px) rotate(-2deg); }
-  to { opacity: 1; transform: none; }
-}
-
 .hero-role {
   position: relative;
   max-width: 62ch;
   font-size: clamp(1.05rem, 1.6vw, 1.3rem);
   line-height: 1.55;
   color: var(--muted);
-  margin: 2rem 0 0;
+  margin: clamp(2.2rem, 5vh, 3.2rem) 0 0;
 }
 
 .hero-role strong {
@@ -1414,7 +1410,6 @@ body {
   .hero-name { transform: translateY(calc(var(--dusk-hero) * -26px)); }
   .hero-sun { transform: translateY(calc(var(--dusk-hero) * 64px)); }
   [data-mode="sunset"] .hero-sun { transform: translateY(calc(var(--dusk-hero) * 46vh)); }
-  .hero-signature { transform: translateY(calc(var(--dusk-hero) * -12px)); }
 
   /* marquee driven by JS velocity on mobile */
   .marquee-track { animation: none; will-change: transform; }
@@ -1523,6 +1518,6 @@ body {
   100% { opacity: 1; visibility: visible; transform: rotate(-12deg) scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-name, .hero-sun, .hero-signature { transform: none !important; }
+  .hero-name, .hero-sun { transform: none !important; }
   .copy-toast { transition: none; }
 }

@@ -378,7 +378,6 @@ export default function App() {
             <span className="line"><span className="serif-i">Babatunde</span></span>
             <span className="line"><span>Sanusi</span></span>
           </h1>
-          <p className="hero-signature" aria-hidden="true">Salman Babatunde Sanusi</p>
 
           <p className="hero-role">
             <strong>Frontend Engineer</strong> building elegant, premium interfaces with
