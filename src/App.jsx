@@ -548,7 +548,7 @@ export default function App() {
           </Reveal>
         </section>
 
-        <section className="section" id="contact">
+        <section className="section closing-zone" id="contact">
           <Reveal>
             <p className="mono-label">Contact</p>
             <h2 className="contact-big" style={{ marginTop: '1rem' }}>
@@ -592,17 +592,37 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">
-        <p className="footer-wordmark" aria-hidden="true">
-          Salman<span className="brand-dot">.</span>
-        </p>
-        <p className="footer-name">
-          Salman <span className="serif-i">Babatunde</span> Sanusi
-        </p>
+      <footer className="footer closing-zone">
+        <div className="footer-top">
+          <p className="footer-wordmark" aria-hidden="true">
+            Salman<span className="brand-dot">.</span>
+          </p>
+          <nav className="footer-nav" aria-label="Footer">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#hire">Hire</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
         <div className="footer-row">
           <span className="mono-label">
-            Designed and built by Salman Sanusi · {new Date().getFullYear()} · Light, Sunset, Dark
+            Designed and built in Lagos · {new Date().getFullYear()}
           </span>
+          <div className="footer-links">
+            <a href={`mailto:${EMAIL}`} data-cursor="Email me">Email</a>
+            <a href="https://github.com/Dharkwhale" target="_blank" rel="noopener noreferrer" data-cursor="GitHub">
+              GitHub ↗
+            </a>
+            <a
+              href="https://www.linkedin.com/in/salman-sanusi-1bba08406/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="LinkedIn"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
           <button
             type="button"
             className="back-top"
