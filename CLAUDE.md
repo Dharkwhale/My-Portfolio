@@ -2,6 +2,15 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+
+> **Branch note (editorial-sunset-portfolio):** this branch intentionally
+> replaces the Field Notes language with Editorial Atelier and a Light /
+> Sunset / Dark mode system (Burgundy Paper, sunset bridge, Graphite Rose),
+> approved by Tunde on 19 Dec 2026. Marquee, pulsing availability dot,
+> contextual cursor and magnetic buttons are deliberate on this branch.
+> Basil Studio green/gold must never appear in this UI. Main is untouched
+> until Tunde approves a merge.
+
 ## Commands
 
 ```bash
