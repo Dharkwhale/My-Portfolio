@@ -1590,3 +1590,84 @@ body {
   .hero-name, .hero-sun { transform: none !important; }
   .copy-toast { transition: none; }
 }
+
+/* ============================================================
+   LIQUID GLASS + STARS (branch: liquid-glass-stars)
+   Glass = control layer only: nav, mode dock, work pill,
+   toast, back-to-top. Never content cards.
+   ============================================================ */
+.glass {
+  background: color-mix(in srgb, var(--nav-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.05);
+  backdrop-filter: blur(16px) saturate(1.7) brightness(1.05);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 0 -1px 0 rgba(255,255,255,0.10),
+    inset 1px 0 0 rgba(255,255,255,0.14),
+    0 14px 36px -14px rgba(0,0,0,0.38);
+}
+/* Chromium: SVG displacement bends the backdrop at the rim.
+   Safari/Firefox never get this class and keep frosted glass. */
+.liquid-refract .glass {
+  -webkit-backdrop-filter: blur(7px) saturate(1.8) brightness(1.06) url(#liquid-lens);
+  backdrop-filter: blur(7px) saturate(1.8) brightness(1.06) url(#liquid-lens);
+}
+.nav.glass { border-inline: 0; border-top: 0; }
+.mode-toggle-wrap.glass { border-radius: 999px; padding: 4px; }
+@media (min-width: 861px) {
+  .mode-toggle-wrap.glass { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; padding: 0; }
+  .mode-toggle { box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.12), 0 10px 28px -12px rgba(0,0,0,0.4); }
+}
+.work-progress.glass, .copy-toast.glass { border-radius: 999px; }
+.copy-toast.glass { background: color-mix(in srgb, var(--deep) 78%, transparent); }
+.back-top.glass { background: color-mix(in srgb, var(--deep) 34%, transparent); }
+
+/* droplet thumb: continuous position, grows + stretches in hand */
+.mode-toggle { touch-action: pan-y; cursor: grab; }
+.mode-toggle.is-dragging { cursor: grabbing; }
+.mode-thumb {
+  left: calc((var(--thumb-t, 0) + 0.5) * 33.333%);
+  transform: translate(-50%, -50%) scaleX(var(--thumb-stretch, 1)) skewX(var(--thumb-skew, 0deg));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -6px 12px rgba(0,0,0,0.18), 0 10px 22px -8px rgba(0,0,0,0.5);
+  will-change: left, transform;
+}
+.mode-toggle[data-mode="sunset"] .mode-thumb { transform: translate(-50%, -42%) scaleX(var(--thumb-stretch, 1)) skewX(var(--thumb-skew, 0deg)); }
+.mode-toggle:not(.is-dragging) .mode-thumb { transition: left 0.55s var(--ease-out), transform 0.55s var(--ease-out), background-color 0.6s; }
+.mode-toggle.is-dragging .mode-thumb { transition: background-color 0.25s; width: 40px; height: 38px; }
+.mode-toggle.is-dragging .mode-stop { transition: none; }
+html[data-morphing] body { background: var(--bg) !important; transition: none; }
+html[data-morphing] .nav, html[data-morphing] .mode-track { transition: none; }
+
+/* stars: Dark only, hero + footer, fade follows the drag morph */
+.stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: var(--star-o, 0); transition: opacity 0.9s var(--ease-out); z-index: 0; }
+[data-mode="dark"] .stars { opacity: var(--star-o, 1); }
+html[data-morphing] .stars { transition: none; }
+.stars i { position: absolute; border-radius: 50%; background: #f6e9ee; box-shadow: 0 0 6px 1px rgba(244,239,234,0.55); animation: twinkle 3.6s ease-in-out infinite alternate; }
+@keyframes twinkle { from { transform: scale(0.72); filter: brightness(0.75); } to { transform: scale(1.18); filter: brightness(1.25); } }
+.stars-hero { transform: translateY(calc(var(--dusk-hero) * -34px)); }
+.footer { position: relative; overflow: hidden; }
+.footer > *:not(.stars) { position: relative; z-index: 1; }
+[data-mode="dark"] .hero-sun { box-shadow: 0 0 90px 26px rgba(201,138,148,0.34), 0 0 180px 70px rgba(244,239,234,0.12); }
+.hero-top, .hero-name, .hero-role, .hero-ctas, .proof-strip { position: relative; z-index: 2; }
+
+@media (max-width: 860px) {
+  /* orb no longer sits on the availability line */
+  [data-mode="dark"] .hero-sun { width: 104px; right: -2.2rem; top: 10.8rem; }
+  .hero { padding-top: 6.4rem; padding-bottom: 6.5rem; }
+  .hero-top { margin-bottom: 1.6rem; padding-right: 2.2rem; }
+  .hero-role { margin-top: 1.5rem; }
+  .hero-ctas { margin-top: 1.5rem; margin-bottom: 1.2rem; }
+  .mode-toggle-wrap.glass { bottom: max(0.9rem, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stars i { animation: none; }
+  .stars-hero { transform: none; }
+  .mode-thumb { transition: none !important; }
+}
+/* toggle lives outside the glass nav: backdrop-filter would
+   otherwise become the containing block for the fixed dock */
+@media (min-width: 861px) {
+  .mode-toggle-wrap { position: fixed; top: 0.72rem; right: clamp(1rem, 4vw, 3rem); z-index: 56; }
+  .nav { padding-right: calc(clamp(1rem, 4vw, 3rem) + 308px); }
+}
