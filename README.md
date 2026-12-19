@@ -1,13 +1,36 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 # My-Portfolio
+
+Personal portfolio of Salman Babatunde Sanusi, Frontend Engineer.
+
+## Editorial Atelier · Light / Sunset / Dark
+
+Branch `editorial-sunset-portfolio` carries the approved redesign for preview:
+huge grotesk type with serif-italic accents, selected work with cover-first
+screenshot sequences, an interactive check-in ticket, three hire paths with
+matching CVs, and one elongated Light / Sunset / Dark toggle.
+
+- Light = Burgundy Paper (ivory, wine, burgundy, blush)
+- Sunset = peach, rose, coral sun and burgundy-plum; the sun lowers and the
+  page deepens toward dusk as you scroll
+- Dark = Graphite Rose (graphite, warm off-white, dusty rose)
+
+## Run locally
+
+```bash
+git checkout editorial-sunset-portfolio
+npm install
+npm run dev
+```
+
+Then open the local URL Vite prints (usually http://localhost:5173).
+
+```bash
+npm run build   # production build
+npm run lint    # ESLint
+```
+
+## Contact form
+
+The EmailJS form only renders when `VITE_SERVICE_ID`, `VITE_TEMPLATE_ID` and
+`VITE_PUBLIC_KEY` are set in a local `.env` (never committed). Without them,
+the contact section falls back to a working mailto and copy-email path.
