@@ -105,6 +105,23 @@ const QR_PATTERN = [
   1,1,1,0,1,1,1,0,1,
 ]
 
+
+/* Deterministic starfield: Dark hero + footer only, fades with morph */
+function Stars({ count = 70, className = '' }) {
+  const stars = Array.from({ length: count }, (_, i) => {
+    const x = ((i * 37.31 + 11) % 100)
+    const y = ((i * 53.77 + 7) % 100)
+    const size = 1 + ((i * 7) % 3) * 0.7
+    return (
+      <i key={i} style={{
+        left: `${x}%`, top: `${y}%`, width: size, height: size,
+        animationDelay: `${(i % 9) * 0.45}s`, opacity: 0.35 + ((i * 13) % 60) / 100,
+      }} />
+    )
+  })
+  return <div className={`stars ${className}`} aria-hidden="true">{stars}</div>
+}
+
 function Ticket() {
   const [checked, setChecked] = useState(false)
   const touchX = useRef(null)
@@ -336,9 +353,18 @@ export default function App() {
 
   return (
     <>
+            <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <filter id="liquid-lens" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="6" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
       <div className="scroll-progress" aria-hidden="true" />
       <Cursor />
-      <header className="nav">
+      <header className="nav glass">
         <a className="nav-brand" href="#top" aria-label="Salman Babatunde Sanusi, back to top">
           Salman<span className="brand-dot" aria-hidden="true">.</span>
         </a>
@@ -357,11 +383,12 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <ModeToggle mode={mode} setMode={setMode} />
       </header>
+      <ModeToggle mode={mode} setMode={setMode} />
 
       <main id="top">
         <section className="hero">
+          <Stars count={80} className="stars-hero" />
           <div className="hero-sun" aria-hidden="true" />
           <div className="hero-horizon" aria-hidden="true" />
           <div className="hero-top">
@@ -447,7 +474,7 @@ export default function App() {
             <h2 className="section-title">Selected <span className="serif-i">work</span></h2>
             <span className="mono-label">2025 – 2026</span>
           </div>
-          <div className="work-progress" aria-hidden="true">
+          <div className="work-progress glass" aria-hidden="true">
             <span className="work-progress-index">{projects[activeProject].index} / 06</span>
             <span className="work-progress-title">{projects[activeProject].title}</span>
             <span className="work-progress-dots">
@@ -592,6 +619,7 @@ export default function App() {
       </main>
 
       <footer className="footer closing-zone">
+        <Stars count={46} className="stars-footer" />
         <div className="footer-top">
           <p className="footer-wordmark" aria-hidden="true">
             Salman<span className="brand-dot">.</span>
@@ -624,7 +652,7 @@ export default function App() {
           </div>
           <button
             type="button"
-            className="back-top"
+            className="back-top glass"
             aria-label="Back to top"
             data-cursor="Top"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -636,7 +664,7 @@ export default function App() {
           </button>
         </div>
       </footer>
-      <div className={`copy-toast${copied ? ' is-visible' : ''}`} role="status" aria-live="polite">
+      <div className={`copy-toast glass${copied ? ' is-visible' : ''}`} role="status" aria-live="polite">
         Email copied · {EMAIL}
       </div>
     </>
